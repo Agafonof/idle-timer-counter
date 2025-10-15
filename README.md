@@ -1,46 +1,63 @@
-# Getting Started with Create React App
+# Idle Timer Counter App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Description
 
-## Available Scripts
+This is a small React web application that implements a counter with an **idle timer** and buttons with variable increments. The counter increases when buttons are clicked and starts decreasing automatically if the user is inactive for a period of time.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+1. **Counter**
+   - Starts at `0`.
+   - Displays the current count prominently.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+2. **Buttons**
+   - Three buttons with increasing values: `1`, `2`, and `3`.
+   - Clicking a button increases the counter by its value.
+   - After a click, the button is disabled for `0.5 * value` seconds.  
+     Example:
+     - Button `1` → disabled for `0.5s`
+     - Button `3` → disabled for `1.5s`
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+3. **Idle Timer**
+   - If no button is clicked for `10s`, the counter decreases by `1` per second until it reaches `0`.
+   - If a button is clicked during decrease:
+     - Counter increases immediately by the button’s value
+     - Decrease process stops and idle timer resets
 
-### `npm test`
+4. **Responsive and Interactive UI**
+   - Buttons show hover/active states
+   - Disabled buttons are visually distinct
+   - Idle timer changes color when nearing timeout
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Technical Details
 
-### `npm run build`
+- Built with **React** and **TypeScript**
+- Functional components with hooks (`useState`, `useEffect`, `useCallback`)
+- Individual button timers are stored in a `Map` for precise control
+- Idle timer and decrease timer managed with `setInterval`
+- Fully typed with TypeScript, ensuring strict type safety
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## How to Run
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Install dependencies
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Run in development mode
+npm start
 
-### `npm run eject`
+# Build for production
+npm run build
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project Structure
+src/
+├─ components/
+│ ├─ Counter/
+│ ├─ ButtonList/
+│ ├─ CounterButton/
+│ ├─ IdleTimerDisplay/
+│ └─ index.ts // exports all components
+├─ App.tsx
+├─ App.css
+└─ index.tsx
